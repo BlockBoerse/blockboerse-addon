@@ -1,0 +1,58 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Java
+*.class
+*.log
+*.hprof
+hs_err_pid*
+replay_pid*
+
+# LabyMod & Minecraft
+run/
+runs/
+.minecraft/
+.labymod/
+logs/
+crash-reports/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Visual Studio Code
+.vscode/
+
+# Eclipse
+.classpath
+.project
+.settings/
+bin/
+
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Environment variables
+.env
+.env.*
+!.env.example
+local.properties
+
+# Credentials
+*.pem
+*.key
+*.jks
+*.p12
+secrets/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
