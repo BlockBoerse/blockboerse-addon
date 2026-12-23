@@ -1,0 +1,30 @@
+{
+  "blockboerse": {
+    "price": "Einzelpreis",
+    "hudWidget": {
+      "blockboerse_price": {
+        "name": "BlockBörse"
+      }
+    },
+    "settings": {
+      "enabled": {
+        "name": "Aktiviert"
+      },
+      "showIcon": {
+        "name": "Item-Icon anzeigen"
+      },
+      "showLabel": {
+        "name": "Preisbeschriftung anzeigen"
+      },
+      "compactPrices": {
+        "name": "Große Preise abkürzen",
+        "description": "Ab 1.000, z. B. 1.25K $ oder 6.4M $."
+      },
+      "stackPrice": {
+        "name": "Gesamtpreis ab 2 Items",
+        "description": "Bei einem Item erscheint der Einzelpreis, ab zwei Items die Summe für die gehaltene Menge."
+      }
+    },
+    "stackPrice": "Gesamtpreis"
+  }
+}

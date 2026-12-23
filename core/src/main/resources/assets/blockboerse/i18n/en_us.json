@@ -1,0 +1,30 @@
+{
+  "blockboerse": {
+    "price": "Unit price",
+    "hudWidget": {
+      "blockboerse_price": {
+        "name": "BlockBörse"
+      }
+    },
+    "settings": {
+      "enabled": {
+        "name": "Enabled"
+      },
+      "showIcon": {
+        "name": "Show item icon"
+      },
+      "showLabel": {
+        "name": "Show price label"
+      },
+      "compactPrices": {
+        "name": "Abbreviate large prices",
+        "description": "From 1,000, e.g. 1.25K $ or 6.4M $."
+      },
+      "stackPrice": {
+        "name": "Show total for 2+ items",
+        "description": "Show the unit price for one item and the total price for two or more items in your hand."
+      }
+    },
+    "stackPrice": "Total price"
+  }
+}
