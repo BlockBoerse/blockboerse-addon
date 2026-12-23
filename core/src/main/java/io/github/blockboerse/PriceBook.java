@@ -90,33 +90,53 @@ final class PriceBook {
   }
   static final PriceBook EMPTY = new PriceBook(Map.of());
   private final Map<ItemKey, Price> labels = new HashMap<>();
-  private final Map<String,List<Variant>> variants = new HashMap<>();
+  private record Base(String id, String name) {}
+  private final Map<Base,List<Variant>> variants = new HashMap<>();
+  private static final java.util.regex.Pattern SPACE = java.util.regex.Pattern.compile("[ \\t\\n\\r\\f\\x0B\\u00a0\\u202f]+");
+  private static final java.util.regex.Pattern CODE = java.util.regex.Pattern.compile("[A-Za-z0-9]{16}");
+  private static final java.util.regex.Pattern SIGNED = java.util.regex.Pattern.compile("Signiert von .+ am [0-9]{2}\\.[0-9]{2}\\.[0-9]{4}");
+
+  private static String spaces(String value) {
+    return SPACE.matcher(value).replaceAll(" ").trim();
+  }
+
+  private static List<String> normalized(List<String> lines) {
+    List<String> result = new ArrayList<>();
+    for (String raw : lines) {
+      String line = spaces(raw);
+      if (line.isEmpty()) continue;
+      boolean afterSignature = !result.isEmpty() && SIGNED.matcher(result.get(result.size()-1)).matches();
+      if (ItemKey.SERIAL.matcher(line).matches() ||
+          (afterSignature && CODE.matcher(line).matches() && line.chars().anyMatch(Character::isLetter))) continue;
+      result.add(line);
+    }
+    return result;
+  }
 
   PriceBook(Map<ItemKey, Price> items) {
     items.forEach((key,price)->{
-      if (key.lore().stream().noneMatch(s->s.contains("{{"))) {
-        labels.put(key,price);
-        return;
-      }
-      List<Field> fields = new ArrayList<>();
-      for(String line:key.lore()) {
+      if (key.lore().stream().noneMatch(s->s.contains("{{"))) labels.put(key,price);
+      List<Field> fields=new ArrayList<>();
+      for(String line:normalized(key.lore())) {
         Field field=Field.parse(line);
         if(field==null) throw new IllegalArgumentException("Invalid variant rule");
         fields.add(field);
       }
-      variants.computeIfAbsent(key.id()+"|"+key.name(),k->new ArrayList<>()).add(new Variant(fields,price));
+      variants.computeIfAbsent(new Base(key.id(),spaces(key.name())),k->new ArrayList<>()).add(new Variant(fields,price));
     });
   }
 
   Price lookup(ItemKey key) {
     Price found=labels.get(key);
     if(found!=null) return found;
-    for(Variant v:variants.getOrDefault(key.id()+"|"+key.name(),List.of())) {
-      if(!v.matches(key.lore())) continue;
+    var candidates=variants.get(new Base(key.id(),spaces(key.name())));
+    if(candidates==null) return null;
+    var lore=normalized(key.lore());
+    for(Variant v:candidates) {
+      if(!v.matches(lore)) continue;
       if(found!=null) return null;
       found=v.price();
     }
     return found;
   }
-
 }

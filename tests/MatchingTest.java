@@ -37,6 +37,25 @@ public class MatchingTest {
     check(new PriceBook(rules).lookup(ball("1/1000"))==null);
     rules.put(ball("1/1000"),price(1000));
     check(new PriceBook(rules).lookup(ball("1/1000")).equals(price(1000)));
+    var item=new ItemKey("minecraft:spawner","Spawnei-Duplizierer",List.of("","Dupliziere ein Spawnei deiner Wahl mit Rechtsklick!","Achtung: Verzauberungen/Signierungen werden nicht übernommen!"));
+    rules.put(item,price(77));
+    var other=new PriceBook(rules);
+    check(other.lookup(new ItemKey(item.id(),item.name(),List.of("Dupliziere  ein Spawnei deiner Wahl mit Rechtsklick!",item.lore().get(2)))).equals(price(77)));
+    check(other.lookup(new ItemKey(item.id(),item.name(),List.of(item.lore().get(1),item.lore().get(2).replace("werden","werde"))))==null);
+    var fx=new ItemKey("minecraft:yellow_stained_glass","Partikel-Effekt",List.of("Beam","Signiert von Test am 19.12.2024","Ende"));
+    rules.put(fx,price(50));
+    var fbook=new PriceBook(rules);
+    for(String code:List.of("7e6pBGqtzcTBfhWW","AbCdEfGhIjKlMnOp"))
+      check(fbook.lookup(new ItemKey(fx.id(),fx.name(),List.of("Beam","Signiert von Test am 19.12.2024",code,"","Ende"))).equals(price(50)));
+    check(fbook.lookup(new ItemKey(fx.id(),fx.name(),List.of("Beam","Signiert von Test am 19.12.2024","1234567890123456","Ende")))==null);
+    check(fbook.lookup(new ItemKey(fx.id(),fx.name(),List.of("Kegel","Signiert von Test am 19.12.2024","Ende")))==null);
+    var one=new ItemKey("minecraft:stick","Wand",List.of("A","B"));
+    var two=new ItemKey(one.id(),one.name(),List.of("A","","B"));
+    var both=new PriceBook(Map.of(one,price(1),two,price(2)));
+    check(both.lookup(one).equals(price(1)));
+    check(both.lookup(two).equals(price(2)));
+    check(both.lookup(new ItemKey(one.id()," Wand ",List.of("A","  ","B")))==null);
+    check(both.lookup(new ItemKey(one.id(),one.name(),List.of("A","Stufe III","B")))==null);
     System.out.println("OK: BlockBoerse matching and price formatting");
   }
 }

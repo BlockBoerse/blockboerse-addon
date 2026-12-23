@@ -1,10 +1,10 @@
-# BlockBörse 0.1.0
+# BlockBörse 0.2.0
 
 LabyMod 4 · Minecraft Java 26.2
 
 ## Build
 
-Im Repository unter Actions den Workflow „BlockBoerse Addon“ öffnen. Er verwendet JDK 25, testet die Preislogik und erzeugt das Artefakt BlockBoerse-0.1.0. Alternativ lokal mit JDK 25 in PowerShell im Projektordner bauen.
+Im Repository unter Actions den Workflow „BlockBoerse Addon“ öffnen. Er verwendet JDK 25, testet die Preislogik und erzeugt das Artefakt BlockBoerse-0.2.0. Alternativ lokal mit JDK 25 in PowerShell im Projektordner bauen.
 
     .\gradlew.bat build
     .\gradlew.bat createReleaseJar
@@ -24,4 +24,4 @@ Bei erfolgreichem Build liegt die Addon-JAR in build/libs. Die Datei gradle/wrap
 
 Die öffentliche Liste https://blockboerse.github.io/blockboerse-data/prices.json wird im Spiel beim ersten Abruf und dann alle fünf Minuten asynchron geladen. Nur über die Administration veröffentlichte Preise kommen an. Bei Netzwerkfehlern bleibt der letzte erfolgreich geladene Stand bis zum nächsten erfolgreichen Abruf oder Spielende im Arbeitsspeicher. Es ist kein GitHub-Token erforderlich.
 
-Der Abgleich nutzt ID, Namen und Beschreibungszeilen. Exakte Treffer haben Vorrang. Mehrere passende variable Regeln ergeben keine Anzeige. Eine letzte gemischte 16-stellige alphanumerische Zeile gilt als Seriennummer. Die Heuristik und die Erkennung von Standardnamen müssen am jeweiligen Server geprüft werden. Der Katalog ist für GrieferGames gedacht. Es gibt keine Serverbeschränkung.
+Der Abgleich nutzt ID, Namen und Beschreibungszeilen. Exakte Treffer haben Vorrang. Mehrere passende variable Regeln ergeben keine Anzeige. Beim zweiten Abgleich werden Leerzeilen und mehrfacher Leerraum vereinheitlicht. Separate 16-stellige alphanumerische Zeilen aus Buchstaben und Ziffern gelten als Seriennummern, auch in der Mitte. Direkt nach einer Signatur mit Datum werden außerdem reine Buchstabencodes dieser Länge toleriert. Zahlen, Kapazitäten und Stufen bleiben relevant. Die Heuristik und die Erkennung von Standardnamen müssen am jeweiligen Server geprüft werden. Der Katalog ist für GrieferGames gedacht. Es gibt keine Serverbeschränkung.
