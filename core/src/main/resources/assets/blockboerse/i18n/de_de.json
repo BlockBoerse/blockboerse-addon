@@ -25,6 +25,13 @@
         "description": "Bei einem Item erscheint der Einzelpreis, ab zwei Items die Summe für die gehaltene Menge."
       }
     },
-    "stackPrice": "Gesamtpreis"
+    "stackPrice": "Gesamtpreis",
+    "command": {
+      "help": "BlockBörse · /blockboerse kopieren – Itemdaten in die Zwischenablage",
+      "empty": "Nimm zuerst ein Item in die Haupthand.",
+      "unsupported": "BlockBörse kann die Lore dieses Items noch nicht erkennen.",
+      "copied": "Item kopiert. Im BlockBörse-Katalog unter „Itemdaten“ einfügen.",
+      "disabled": "BlockBörse ist deaktiviert."
+    }
   }
 }

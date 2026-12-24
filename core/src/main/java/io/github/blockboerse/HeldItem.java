@@ -16,6 +16,7 @@ import net.labymod.api.nbt.tags.NBTTagList;
 import net.labymod.api.nbt.tags.NBTTagString;
 
 final class HeldItem {
+  /** Strips legacy formatting from incoming item text for comparison only. Never emits color codes. */
   private static final Pattern FORMATTING = Pattern.compile("(?i)§[0-9a-fk-orx]");
 
   static PriceBook.ItemKey identify(ItemStack stack) {

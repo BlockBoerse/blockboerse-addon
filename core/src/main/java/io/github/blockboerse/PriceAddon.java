@@ -8,7 +8,7 @@ public class PriceAddon extends LabyAddon<PriceConfig> {
   @Override
   protected void enable() {
     registerSettingCategory();
-    registerCommand(new CopyItemCommand());
+    registerCommand(new CopyItemCommand(this));
     labyAPI().hudWidgetRegistry().register(new PriceWidget(this));
   }
 

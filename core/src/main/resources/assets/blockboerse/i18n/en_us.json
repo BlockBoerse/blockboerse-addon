@@ -25,6 +25,13 @@
         "description": "Show the unit price for one item and the total price for two or more items in your hand."
       }
     },
-    "stackPrice": "Total price"
+    "stackPrice": "Total price",
+    "command": {
+      "help": "BlockBörse · /blockboerse kopieren – Copy item data to the clipboard",
+      "empty": "Hold an item in your main hand first.",
+      "unsupported": "BlockBörse cannot read the lore of this item yet.",
+      "copied": "Item copied. Paste it into the item data field in the BlockBörse catalog.",
+      "disabled": "BlockBörse is disabled."
+    }
   }
 }

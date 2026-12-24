@@ -96,6 +96,11 @@ final class PriceBook {
   private static final java.util.regex.Pattern CODE = java.util.regex.Pattern.compile("[A-Za-z0-9]{16}");
   private static final java.util.regex.Pattern SIGNED = java.util.regex.Pattern.compile("Signiert von .+ am [0-9]{2}\\.[0-9]{2}\\.[0-9]{4}");
 
+  private static boolean hasLetter(String s) {
+    for (int i=0;i<s.length();i++) if (Character.isLetter(s.charAt(i))) return true;
+    return false;
+  }
+
   private static String spaces(String value) {
     return SPACE.matcher(value).replaceAll(" ").trim();
   }
@@ -107,7 +112,7 @@ final class PriceBook {
       if (line.isEmpty()) continue;
       boolean afterSignature = !result.isEmpty() && SIGNED.matcher(result.get(result.size()-1)).matches();
       if (ItemKey.SERIAL.matcher(line).matches() ||
-          (afterSignature && CODE.matcher(line).matches() && line.chars().anyMatch(Character::isLetter))) continue;
+          (afterSignature && CODE.matcher(line).matches() && hasLetter(line))) continue;
       result.add(line);
     }
     return result;
@@ -115,7 +120,9 @@ final class PriceBook {
 
   PriceBook(Map<ItemKey, Price> items) {
     items.forEach((key,price)->{
-      if (key.lore().stream().noneMatch(s->s.contains("{{"))) labels.put(key,price);
+      boolean literal=true;
+      for (String line:key.lore()) if (line.contains("{{")) { literal=false; break; }
+      if (literal) labels.put(key,price);
       List<Field> fields=new ArrayList<>();
       for(String line:normalized(key.lore())) {
         Field field=Field.parse(line);
