@@ -6,7 +6,7 @@ plugins {
 val versions = providers.gradleProperty("net.labymod.minecraft-versions").get().split(";")
 
 group = "io.github.blockboerse"
-version = providers.environmentVariable("VERSION").getOrElse("0.2.3")
+version = providers.environmentVariable("VERSION").getOrElse("1.0.0")
 
 labyMod {
     defaultPackageName = "io.github.blockboerse" //change this to your main package name (used by all modules)
@@ -27,7 +27,7 @@ labyMod {
         displayName = "BlockBörse"
         author = "BlockBörse-Team"
         description = "Zeigt den Team-Preis des gehaltenen Items."
-        minecraftVersion = "26.2,26.3,26.4,1.8.9"
+        minecraftVersion = "26.2,26.3,26.4"
         version = rootProject.version.toString()
     }
 }
